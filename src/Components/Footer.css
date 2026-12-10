@@ -1,11 +1,30 @@
 .footer {
-  background-color: #1a1c1e;
-  color: #00ffff;
-  padding: 1rem 0;
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  padding: 1.25rem 0;
   font-size: 0.9rem;
-  border-top: 2px solid #00ffff;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .footer p {
   margin: 0;
+}
+
+.footer .footer-accent {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  .footer {
+    padding: 0.65rem 0;
+    font-size: 0.82rem;
+  }
+}
+
+@media (min-width: 992px) and (max-height: 820px) {
+  .footer {
+    padding: 0.45rem 0;
+    font-size: 0.78rem;
+  }
 }

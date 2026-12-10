@@ -2,25 +2,52 @@
   text-align: center;
 }
 
-body {
-  background-color: #1a1c1e;
-}
-
-html, body, #root {
-  height: 100%;
-  margin: 0;
-}
-
 .app-container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(34, 211, 238, 0.07), transparent 40%),
+    radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.05), transparent 40%),
+    var(--bg-canvas);
 }
 
 .main-content {
   flex: 1;
+  margin-top: 68px;
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Desktop: lock layout height to fit inside viewport without vertical scroll */
+@media (min-width: 992px) {
+  html,
+  body,
+  #root,
+  .app-container {
+    height: 100vh;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .app-container {
+    overflow-y: hidden;
+  }
+
+  .main-content {
+    margin-top: 58px;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 992px) and (max-height: 820px) {
+  .main-content {
+    margin-top: 50px;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
 }

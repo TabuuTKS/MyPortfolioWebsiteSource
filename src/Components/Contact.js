@@ -1,51 +1,51 @@
 import React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faGithub,
-  faLinkedin,
-} from "@fortawesome/free-brands-svg-icons";
-import './Contact.css'
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import "./Contact.css";
 
 export function Contact() {
   return (
-    <section className="contact-section container mb-1" style={{ minHeight: "60vh" }}>
-      <h2 className="mb-4 text-center" style={{ color: "#00ffff" }}>
-        Contact
-      </h2>
+    <section className="contact-section container py-3" style={{ minHeight: "65vh" }}>
+      <h2 className="section-heading mb-4">Contact</h2>
 
-      <p className="text-center" style={{ color: "#aaaaaa" }}>
-        Feel free to reach out via email or connect with me on social media.
-      </p>
+      <div className="contact-card text-center">
+        <p style={{ color: "var(--text-secondary)" }}>
+          Feel free to reach out via email or connect with me on social media for game dev collaborations, internships, or project chats.
+        </p>
 
-      <div className="d-flex flex-column align-items-center mt-4">
-        {/* Email */}
-        <p style={{ color: "#f5f5f5" }}>
-          📧 Email:{" "}
+        <p className="mt-4 mb-3" style={{ color: "var(--text-primary)" }}>
+          <FontAwesomeIcon
+            icon={faEnvelope}
+            className="me-2"
+            style={{ color: "var(--accent-primary)" }}
+          />
           <a
             href="mailto:maanas22604@gmail.com"
-            style={{ color: "#00ffff", textDecoration: "none" }}
+            className="contact-email-link"
           >
             maanas22604@gmail.com
           </a>
         </p>
 
-        {/* Social Icons */}
-        <div className="d-flex flex-wrap justify-content-center mt-3">
+        <div className="d-flex flex-wrap justify-content-center gap-3 mt-4">
           <a
             href="https://github.com/TabuuTKS"
             target="_blank"
             rel="noopener noreferrer"
-            className="social-icon m-3"
+            className="social-icon"
+            aria-label="GitHub"
           >
-            <FontAwesomeIcon icon={faGithub} size="2x" />
+            <FontAwesomeIcon icon={faGithub} size="lg" />
           </a>
           <a
             href="https://www.linkedin.com/in/maanas-menghani-5161b02a0/"
             target="_blank"
             rel="noopener noreferrer"
-            className="social-icon m-3"
+            className="social-icon"
+            aria-label="LinkedIn"
           >
-            <FontAwesomeIcon icon={faLinkedin} size="2x" />
+            <FontAwesomeIcon icon={faLinkedin} size="lg" />
           </a>
         </div>
       </div>

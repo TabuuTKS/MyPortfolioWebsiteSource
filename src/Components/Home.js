@@ -1,115 +1,153 @@
 import React, { useState, useEffect } from "react";
-import './Home.css'
+import "./Home.css";
 
 const cards = [
     {
-        id: 1,
-        title: "Stellarria: Asteroid Escape",
-        content:
-            "Codename Infinite Space is Now Stellarria: Asteroid Escape, A 2.5D endless runner set in deep space",
-        image: "CodenameInfiniteSpace.jpg",
-        link: "https://github.com/TabuuTKS/Codename-Infinite-Space",
-    },
+    id: 1,
+    title: "Parkomaly",
+    content:
+      "A 3D Anomaly Horror Game Made in Unity 6 for Brackeys Game Jam 2026.2 which had the theme Trust No One",
+    image: "parkomaly.png",
+    link: "https://tabuutks.itch.io/parkomaly",
+  },
     {
-        id: 2,
-        title: "Codename: Alien",
-        content:
-            "Codename: Alien, a 2D sci-fi platformer project which is ongoing",
-        image: "https://github.com/TabuuTKS/Codename-Alien/raw/main/Docs/DemoLevel.jpg",
-        link: "https://github.com/TabuuTKS/Codename-Alien",
-    },
-    {
-        id: 2,
-        title: "Pick The Lock",
-        content:
-            "Pick The Lock, A Game About Picking Lock, With 3 Levels",
-        image: "PickTheLock.jpg",
-        link: "https://github.com/TabuuTKS/Pick-The-Lock",
-    },
+    id: 2,
+    title: "Untitled Cookie Game",
+    content:
+      "A 2D Risk-Based Platformer Created in Unity 6 for Brackeys Game Jam 2025.2 which had the theme Risk it For The Biscuit",
+    image: "cookie.png",
+    link: "https://tabuutks.itch.io/untitled-cookie-game",
+  },
+  {
+    id: 3,
+    title: "Stellarria: Asteroid Escape",
+    content:
+      "Codename Infinite Space is now Stellarria: Asteroid Escape — a 2.5D endless runner set in deep space.",
+    image: "CodenameInfiniteSpace.jpg",
+    link: "https://github.com/TabuuTKS/Codename-Infinite-Space",
+  },
 ];
 
-export function Home() {
-    const [currentCard, setCurrentCard] = useState(0);
-    const [visible, setVisible] = useState(true);
+export function Home({ onNavigate }) {
+  const [currentCard, setCurrentCard] = useState(0);
+  const [visible, setVisible] = useState(true);
 
-    // Auto-rotate every 5 seconds
-    useEffect(() => {
-        const interval = setInterval(() => {
-            handleNextCard();
-        }, 5000);
-        return () => clearInterval(interval);
-    }, []);
+  const changeCard = (targetIndex) => {
+    setVisible(false);
+    setTimeout(() => {
+      setCurrentCard(targetIndex);
+      setVisible(true);
+    }, 220);
+  };
 
-    const handleNextCard = () => {
-        setVisible(false);
-        setTimeout(() => {
-            setCurrentCard((prev) => (prev + 1) % cards.length);
-            setVisible(true);
-        }, 300);
-    };
+  // Auto-rotate every 5 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVisible(false);
+      setTimeout(() => {
+        setCurrentCard((prev) => (prev + 1) % cards.length);
+        setVisible(true);
+      }, 220);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
-    const handleDotClick = (index) => {
-        if (index === currentCard) return;
-        setVisible(false);
-        setTimeout(() => {
-            setCurrentCard(index);
-            setVisible(true);
-        }, 300);
-    };
+  const handlePrev = () => {
+    changeCard((currentCard - 1 + cards.length) % cards.length);
+  };
 
-    return (
-        <section className="home-section container mb-1" style={{ minHeight: "70vh" }}>
-            <div className="row align-items-center">
-                {/* Left intro */}
-                <div className="col-md-6 mb-4 mb-md-0 left-card">
-                    <h1>Hi, I Am Maanas Menghani</h1>
-                    <h5>also known as Tabuu TKS</h5>
-                    <p>
-                        Passionate Unity developer skilled in creating engaging 2D and 3D experiences using C#. Experienced in implementing core gameplay mechanics, UI systems, and performance optimization. Focused on writing clean, modular code and continuously learning to build better interactive worlds.
-                        <br/> <br/>
-                        With a strong foundation in C# and the Unity engine, I enjoy prototyping mechanics, experimenting with shaders, and fine-tuning player feedback loops. My focus lies in crafting smooth, responsive gameplay while maintaining performance and scalability—whether it's a fast-paced action game or an atmospheric exploration experience.
-                    </p>
-                </div>
+  const handleNext = () => {
+    changeCard((currentCard + 1) % cards.length);
+  };
 
-                {/* Right card */}
-                <div className="col-md-6">
-                    <div className={`fade-card ${visible ? "show" : ""}`}>
-                        <div className="card themed-card shadow-sm">
-                            <img
-                                src={cards[currentCard].image}
-                                className="card-img-top"
-                                alt={cards[currentCard].title}
-                            />
-                            <div className="card-body">
-                                <h5 className="card-title">{cards[currentCard].title}</h5>
-                                <p className="card-text">{cards[currentCard].content}</p>
-                                <a href={cards[currentCard].link} className="btn btn-primary">
-                                    Read More
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Dots */}
-                    <div className="d-flex justify-content-center mt-3 card-dots">
-                        {cards.map((_, index) => (
-                            <button
-                                key={index}
-                                onClick={() => handleDotClick(index)}
-                                className={`mx-1 rounded-circle ${index === currentCard ? "active-dot" : ""
-                                    }`}
-                                style={{
-                                    width: "12px",
-                                    height: "12px",
-                                    padding: 0,
-                                    borderRadius: "50%",
-                                    backgroundColor: index === currentCard ? "#00ffff" : "#444",
-                                }}
-                            ></button>
-                        ))}
-                    </div>
-                </div>
+  return (
+    <section className="home-section container">
+      <div className="row align-items-center g-4">
+        {/* Left intro */}
+        <div className="col-lg-6 left-card">
+          <span className="hero-badge">Unity &amp; C# Game Developer</span>
+          <h1>Hi, I am Maanas Menghani</h1>
+          <h5>also known as Tabuu TKS</h5>
+          <p>
+            Passionate Unity developer skilled in creating engaging 2D and 3D experiences using C#. Experienced in implementing core gameplay mechanics, UI systems, and performance optimization, with a focus on clean, modular code.
+          </p>
+          <p>
+            I enjoy rapid mechanic prototyping, experimenting with shaders, and fine-tuning player feedback loops—crafting smooth, responsive gameplay whether it is a fast-paced action game or an atmospheric exploration experience.
+          </p>
+          {onNavigate && (
+            <div className="d-flex flex-wrap gap-2 mt-3">
+              <button
+                type="button"
+                className="btn btn-theme-primary"
+                onClick={() => onNavigate("Projects")}
+              >
+                Explore Projects
+              </button>
+              <button
+                type="button"
+                className="btn btn-theme-secondary"
+                onClick={() => onNavigate("Contact")}
+              >
+                Get in Touch
+              </button>
             </div>
-        </section>
-    );
+          )}
+        </div>
+
+        {/* Right Top Projects showcase */}
+        <div className="col-lg-6">
+          <div className="mx-auto" style={{ maxWidth: "560px" }}>
+            <h6 className="top-projects-label">Top Projects</h6>
+
+            <div className={`fade-card ${visible ? "show" : ""}`}>
+              <div className="card themed-card">
+                <img
+                  src={cards[currentCard].image}
+                  className="card-img-top"
+                  alt={cards[currentCard].title}
+                />
+                <div className="card-body">
+                  <h5 className="card-title">{cards[currentCard].title}</h5>
+                  <p className="card-text">{cards[currentCard].content}</p>
+                  <a
+                    href={cards[currentCard].link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Read More
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Controls: Left Arrow | Project Number | Right Arrow */}
+            <div className="home-card-controls">
+              <button
+                type="button"
+                className="project-side-btn"
+                onClick={handlePrev}
+                aria-label="Previous top project"
+              >
+                &larr;
+              </button>
+
+              <div className="project-counter" aria-live="polite">
+                <span className="current-num">{currentCard + 1}</span> / {cards.length}
+              </div>
+
+              <button
+                type="button"
+                className="project-side-btn"
+                onClick={handleNext}
+                aria-label="Next top project"
+              >
+                &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

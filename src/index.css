@@ -1,13 +1,71 @@
-body {
+:root {
+  --bg-canvas: #0d1117;
+  --bg-surface: #161b22;
+  --bg-elevated: #1f2630;
+  --border-subtle: rgba(240, 246, 252, 0.12);
+  --border-accent: rgba(34, 211, 238, 0.35);
+  --accent-primary: #22d3ee;
+  --accent-primary-hover: #06b6d4;
+  --accent-secondary: #f59e0b;
+  --text-primary: #f0f6fc;
+  --text-secondary: #9aa5b4;
+  --text-muted: #6e7681;
+  --text-on-accent: #071318;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 24px rgba(34, 211, 238, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  height: 100%;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Roboto",
+    "Oxygen", "Ubuntu", "Cantarell", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.65;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+  color: var(--accent-primary);
+  background-color: rgba(34, 211, 238, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+}
+
+.section-heading {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-heading::after {
+  content: "";
+  display: inline-block;
+  width: 36px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
 }
